@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="AxlePulse — Commercial Fleet Telemetry & Diagnostics OS">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#111C33" />
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="20%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="82%" cy="65%" r="45%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="340" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="340" rx="18" fill="url(#grid)" />
+  <rect width="1200" height="340" rx="18" fill="url(#glowLeft)" />
+  <rect width="1200" height="340" rx="18" fill="url(#glowRight)" />
+  <rect x="1" y="1" width="1198" height="338" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Top gradient bar -->
+  <rect x="44" y="34" width="1112" height="3" rx="1.5" fill="url(#accentBlue)" opacity="0.85" />
+
+  <!-- Brand Emblem -->
+  <g transform="translate(48, 66)">
+    <rect width="74" height="74" rx="16" fill="#0B1220" stroke="#334155" stroke-width="1.5" />
+    <path d="M16 44V26C16 23.2 18.2 21 21 21H43C45.8 21 48 23.2 48 26V44" fill="none" stroke="#3B82F6" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M48 30H55.5L61 37V44H48" fill="none" stroke="#60A5FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M23 33H29L32 27.5L35.5 38.5L38.5 33H43" fill="none" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="26" cy="49" r="6" fill="#0B1220" stroke="#10B981" stroke-width="4" />
+    <circle cx="53" cy="49" r="6" fill="#0B1220" stroke="#10B981" stroke-width="4" />
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="140" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">
+    AxlePulse
+  </text>
+  <rect x="330" y="70" width="94" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.45" />
+  <circle cx="344" cy="82" r="4" fill="#10B981" />
+  <text x="354" y="86" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#34D399">
+    LIVE OS
+  </text>
+
+  <text x="140" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#94A3B8">
+    Commercial Fleet Telemetry, CAN-Bus OBD-II Diagnostics &amp; AI Operations
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(48, 174)">
+    <rect x="0" y="0" width="174" height="32" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-opacity="0.45" />
+    <circle cx="16" cy="16" r="4.5" fill="#3B82F6" />
+    <text x="28" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#E2E8F0">
+      NH-48 · NH-44 · NH-16
+    </text>
+
+    <rect x="186" y="0" width="168" height="32" rx="8" fill="#1E293B" stroke="#10B981" stroke-opacity="0.45" />
+    <circle cx="202" cy="16" r="4.5" fill="#10B981" />
+    <text x="214" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#A7F3D0">
+      Diesel + EV Fleet
+    </text>
+
+    <rect x="366" y="0" width="166" height="32" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.45" />
+    <circle cx="382" cy="16" r="4.5" fill="#F59E0B" />
+    <text x="394" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FDE68A">
+      CAN-Bus OBD-II
+    </text>
+  </g>
+
+  <!-- Bottom mini tagline -->
+  <g transform="translate(48, 232)">
+    <rect width="585" height="68" rx="12" fill="#0B1220" fill-opacity="0.85" stroke="#1E293B" />
+    <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#60A5FA">
+      ZERO-KEY ARCHITECTURE
+    </text>
+    <text x="20" y="50" font-family="Inter, sans-serif" font-size="13" fill="#CBD5E1">
+      India-corrected Leaflet PMTiles map · Mouse &amp; Touchpad Panning · Local AI Engine · Cmd+K
+    </text>
+  </g>
+
+  <!-- Right Telemetry Cards -->
+  <g transform="translate(672, 62)">
+    <!-- Main Card -->
+    <rect width="480" height="238" rx="14" fill="#0B1220" fill-opacity="0.92" stroke="#1E293B" stroke-width="1.2" />
+
+    <!-- Header bar -->
+    <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#94A3B8">
+      LIVE TELEMETRY STREAM · 2.5s CADENCE
+    </text>
+    <rect x="380" y="14" width="80" height="20" rx="6" fill="#10B981" fill-opacity="0.16" />
+    <text x="396" y="28" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#34D399">
+      99.8% UP
+    </text>
+
+    <!-- Metric Row -->
+    <g transform="translate(20, 48)">
+      <rect width="138" height="66" rx="10" fill="#111827" stroke="#1E293B" />
+      <text x="12" y="20" font-family="Inter, sans-serif" font-size="10.5" fill="#94A3B8">EV Energy Cost</text>
+      <text x="12" y="45" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#34D399">₹6.4/km</text>
+      <text x="12" y="58" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748B">68% lower vs Diesel</text>
+
+      <rect x="150" y="0" width="138" height="66" rx="10" fill="#111827" stroke="#1E293B" />
+      <text x="162" y="20" font-family="Inter, sans-serif" font-size="10.5" fill="#94A3B8">Fleet Health</text>
+      <text x="162" y="45" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#60A5FA">91%</text>
+      <text x="162" y="58" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748B">CAN-Bus Monitored</text>
+
+      <rect x="300" y="0" width="140" height="66" rx="10" fill="#111827" stroke="#EF4444" stroke-opacity="0.4" />
+      <text x="312" y="20" font-family="Inter, sans-serif" font-size="10.5" fill="#FCA5A5">DTC Alert</text>
+      <text x="312" y="45" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#F87171">P0217</text>
+      <text x="312" y="58" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FCA5A5">KA-01·9034 · 106°C</text>
+    </g>
+
+    <!-- Sparkline Chart Area -->
+    <g transform="translate(20, 128)">
+      <rect width="440" height="92" rx="10" fill="#111827" stroke="#1E293B" />
+      <text x="14" y="20" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">
+        VELOCITY TRACE (km/h) · MH-12-TR-4821
+      </text>
+      <path d="M 16 74 L 68 62 L 122 65 L 176 48 L 230 40 L 284 46 L 338 52 L 390 36 L 424 41 L 424 82 L 16 82 Z" fill="url(#sparkFill)" />
+      <path d="M 16 74 L 68 62 L 122 65 L 176 48 L 230 40 L 284 46 L 338 52 L 390 36 L 424 41" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="424" cy="41" r="4" fill="#38BDF8" stroke="#0B1220" stroke-width="2" />
+    </g>
+  </g>
+</svg>

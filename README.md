@@ -1,48 +1,80 @@
+<div align="center">
+
+![AxlePulse Hero Banner](docs/banner.svg)
+
 # AxlePulse — Commercial Fleet Telemetry & Diagnostics OS
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-axlepulse--fleet--os.onrender.com-2563EB?style=flat-square)](https://axlepulse-fleet-os.onrender.com)
-[![React](https://img.shields.io/badge/React-19-0F172A?style=flat-square&logo=react)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-6-0F172A?style=flat-square&logo=vite)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-0F172A?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
-[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-0F172A?style=flat-square&logo=leaflet)](https://leafletjs.com)
+**Real-time B2B Fleet Intelligence, CAN-Bus OBD-II Diagnostics & Predictive AI Operations**
 
-**Live Deployment:** https://axlepulse-fleet-os.onrender.com
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-axlepulse--fleet--os.onrender.com-10B981?style=for-the-badge&logo=render&logoColor=white)](https://axlepulse-fleet-os.onrender.com)
+[![GitHub Repo](https://img.shields.io/badge/GITHUB-26Utkarsh%2Faxlepulse-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/26Utkarsh/axlepulse)
 
-**AxlePulse** is a B2B connected-vehicle operations dashboard for managing mixed **Diesel** and **Commercial EV** fleets across major Indian freight corridors (**NH-48**, **NH-44**, **NH-16**). Built with a clean industrial Light/Dark UI (`Inter` + `JetBrains Mono` with `tabular-nums`), it combines live GPS tracking, CAN-bus OBD-II fault diagnostics, unit-economics analytics, and a live-telemetry-bound AI assistant.
+![React 19](https://img.shields.io/badge/React_19-06B6D4?style=for-the-badge&logo=react&logoColor=white)
+![Vite 6](https://img.shields.io/badge/Vite_6-8B5CF6?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS_3-0EA5E9?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-16A34A?style=for-the-badge&logo=leaflet&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-F59E0B?style=for-the-badge&logo=chartdotjs&logoColor=white)
+
+</div>
 
 ---
 
-## Key Capabilities
+> [!TIP]
+> **Try It Live — Zero Setup Required:** Open https://axlepulse-fleet-os.onrender.com, click **Simulate Fault** in the top bar (or press `⌘K` / `Ctrl+K`), and watch live OBD-II fault injection, map markers, toast alerts, and triage workflows update in real time.
 
-| Module | What It Does |
-| :--- | :--- |
-| **Live Operations Cockpit** | Single-screen desktop layout combining KPI cards, an interactive Leaflet map with corridor polyline highlighting, and a unified **Roster \| Live Feed** panel with zero vertical scroll. |
-| **Vehicle Inspector Drawer** | Slide-over hardware telemetry drawer with live velocity sparkline, payload load-factor gauge, 4-axle TPMS tire pressure grid, OBD-II DTC triage, and single-unit JSON diagnostic export. |
-| **Live Fault Simulation** | One-click **Simulate Fault** trigger in the top bar and `⌘K` / `Ctrl+K` Command Palette that injects realistic Diesel or EV BMS critical DTCs (`P0118`, `P0087`, `C1234`, `P0A7F`, `P0A1F`) with live toast alerts and feed updates. |
-| **Diagnostics & Alerts Queue** | Filterable OBD-II triage queue (`All`, `Open`, `Scheduled`, `Resolved`) with `Schedule Bay`, `Resolve`, and `Reopen` actions persisted to `localStorage`. |
-| **Cost & Analytics** | Recharts 30-day Diesel vs. EV `₹/km` trend `AreaChart`, corridor active vs. idling `BarChart`, blended unit-economics KPIs, corridor-filtered sortable table, and full fleet CSV export. |
-| **Fleet AI Assistant** | Natural-language operational assistant bound to live vehicle & alert state, returning clickable `Inspect [Plate] →` jump buttons. Works with zero API keys via a deterministic local query engine, with optional `VITE_GEMINI_API_KEY` support. |
-| **Command Palette (`⌘K` / `Ctrl+K`)** | Keyboard-navigable (`↑`, `↓`, `Enter`, `Esc`) quick-jump palette for vehicles, tabs, theme switching, fault simulation, and CSV export. |
+## Overview
+
+**AxlePulse** is a production-grade connected-vehicle operations dashboard built for mixed **Diesel** and **Commercial EV** fleets operating across India's primary freight corridors (**NH-48**, **NH-44**, and **NH-16**). Designed with a crisp industrial Light/Dark interface (`Inter` + `JetBrains Mono` `tabular-nums`), it pairs live telemetry streaming with diagnostic triage, unit-economics analytics, and an interactive Fleet AI Assistant.
+
+![India Freight Corridors & Telemetry Coverage](docs/corridors-telemetry.svg)
+
+---
+
+## Core Modules
+
+| Module | Color Cue | Key Capabilities |
+| :--- | :---: | :--- |
+| **Live Operations Cockpit** | ![Blue](https://img.shields.io/badge/-Live%20Map-2563EB?style=flat-square) | Single-screen desktop layout with interactive Leaflet map, corridor polyline highlighting, and unified **Roster \| Live Feed** panel. |
+| **Vehicle Inspector Drawer** | ![Cyan](https://img.shields.io/badge/-OBD--II%20Inspector-06B6D4?style=flat-square) | Live velocity sparkline, payload load-factor gauge, 4-axle TPMS tire pressure grid, DTC triage (`Schedule Service` / `Resolve` / `Reopen`), and JSON log export. |
+| **Simulate Fault Trigger** | ![Red](https://img.shields.io/badge/-Fault%20Injection-EF4444?style=flat-square) | Injects realistic Diesel & EV BMS critical codes (`P0118`, `P0087`, `C1234`, `P0A7F`, `P0A1F`) on active trucks with live toast notifications. |
+| **Cost & Analytics** | ![Emerald](https://img.shields.io/badge/-Unit%20Economics-10B981?style=flat-square) | 30-day Diesel vs. EV `₹/km` `AreaChart`, corridor active vs. idle `BarChart`, blended savings KPIs, sortable table, and CSV download. |
+| **Diagnostics & Alerts** | ![Amber](https://img.shields.io/badge/-Triage%20Queue-F59E0B?style=flat-square) | Filterable workflow queue (`All`, `Open`, `Scheduled`, `Resolved`) with `localStorage` persistence and global search filtering. |
+| **Fleet AI Assistant** | ![Violet](https://img.shields.io/badge/-Fleet%20AI-8B5CF6?style=flat-square) | Natural-language telemetry assistant returning clickable `Inspect [Plate] →` buttons. Works out of the box with zero API keys. |
+
+---
+
+## Architecture & Telemetry Data Flow
+
+```mermaid
+flowchart LR
+    A["CAN-Bus Telemetry Hook<br/>(useFleetTelemetry · 2.5s)"] --> B["Live Fleet State &<br/>Incident Event Log"]
+    A --> C["localStorage<br/>Alert Triage Persistence"]
+    B --> D["Leaflet Map<br/>India-Corrected PMTiles"]
+    B --> E["Unified Roster &<br/>Live Incident Feed"]
+    B --> F["Recharts Analytics<br/>& CSV/JSON Export"]
+    B --> G["Fleet AI Engine<br/>(Local + Optional Gemini)"]
+    D --> H["Vehicle Inspector Drawer"]
+    E --> H
+    G --> H
+
+    style A fill:#1E3A8A,stroke:#3B82F6,color:#F8FAFC
+    style B fill:#0F172A,stroke:#06B6D4,color:#F8FAFC
+    style C fill:#312E81,stroke:#8B5CF6,color:#F8FAFC
+    style D fill:#064E3B,stroke:#10B981,color:#F8FAFC
+    style E fill:#1E293B,stroke:#64748B,color:#F8FAFC
+    style F fill:#78350F,stroke:#F59E0B,color:#F8FAFC
+    style G fill:#4C1D95,stroke:#A855F7,color:#F8FAFC
+    style H fill:#7F1D1D,stroke:#EF4444,color:#F8FAFC
+```
 
 ---
 
 ## Frontend Engineering Highlights
 
-- **Zero-API-Key Map with Official India Boundaries:** Uses OpenStreetMap tiles paired with `@india-boundary-corrector/leaflet-layer` and a self-hosted PMTiles dataset (`public/india_boundary_corrections.pmtiles`) so Jammu & Kashmir and Ladakh render strictly within official Indian boundaries in both Light and Dark modes.
-- **Ergonomic Map Panning & Viewport Reflow:** Disables accidental scroll-wheel/pinch zooming over the map canvas while enabling smooth 360° click-drag, keyboard arrow navigation, and two-finger touchpad panning (`map.panBy`) alongside a `ResizeObserver` for zero clipped tiles on resize or device rotation.
-- **Battery-Conscious Telemetry Stream:** Simulated 2.5-second CAN-bus telemetry ticks automatically pause when the browser tab is hidden (`document.hidden`) and can be paused/resumed manually from the header.
-- **Cross-OS & Mobile Support:** Default Light Mode with persistent Dark Mode toggle (`axlepulse-theme`), `100dvh` layout sizing, `env(safe-area-inset-*)` padding, PWA manifest, `scrollbar-gutter: stable`, `prefers-reduced-motion` support, and a dedicated mobile `BottomNav`.
-- **Bundle Optimization:** Vite manual chunking splits `vendor` (`react`, `react-dom`, `scheduler`), `charts` (`recharts`, `d3-*`), and `maps` (`leaflet`, `@india-boundary-corrector`, `pmtiles`) for fast initial loads.
-
----
-
-## Tech Stack
-
-- **Framework:** React 19, Vite 6
-- **Styling:** Tailwind CSS 3.4, Lucide React, Inter & JetBrains Mono
-- **Mapping:** Leaflet 1.9.4, `@india-boundary-corrector/leaflet-layer` (PMTiles)
-- **Visualization:** Recharts 2.15
-- **Hosting:** Render.com Static Site (`render.yaml`)
+- **Official India Map Boundaries (Zero API Key):** Uses `@india-boundary-corrector/leaflet-layer` with a self-hosted PMTiles dataset (`public/india_boundary_corrections.pmtiles`) over OpenStreetMap tiles so **Jammu & Kashmir** and **Ladakh** render strictly within official Indian borders in both Light and Dark themes.
+- **Smooth All-Direction Panning:** Disables accidental scroll-wheel/pinch zooming over the map canvas (`scrollWheelZoom: false`) while enabling 360° click-and-drag, keyboard arrows, and two-finger touchpad panning (`map.panBy`), plus a `ResizeObserver` for zero clipped tiles.
+- **Battery & Performance Conscious:** Telemetry ticks automatically pause when `document.hidden` is true, and Vite splits production bundles cleanly into `vendor`, `charts`, `maps`, and `index` chunks.
+- **Cross-OS & Mobile Ergonomics:** Light Mode default with persistent Dark Mode toggle, `⌘K` / `Ctrl+K` Command Palette with arrow-key navigation, `Esc` overlay dismissal, `100dvh` viewport sizing, `env(safe-area-inset-*)` support, and a mobile `BottomNav`.
 
 ---
 
@@ -50,47 +82,43 @@
 
 ```text
 axlepulse/
+├── docs/
+│   ├── banner.svg                        # README hero visual
+│   └── corridors-telemetry.svg           # Corridor coverage graphic
 ├── public/
 │   ├── favicon.svg
 │   ├── india_boundary_corrections.pmtiles
 │   └── manifest.webmanifest
 ├── src/
 │   ├── components/
-│   │   ├── AiAssistantView.jsx   # Natural-language diagnostics chat + Inspect buttons
-│   │   ├── AlertsView.jsx        # Filterable OBD-II DTC triage queue
-│   │   ├── AnalyticsView.jsx     # Recharts Area/Bar charts + sortable unit economics
-│   │   ├── BottomNav.jsx         # Mobile bottom tab navigation
-│   │   ├── CommandPalette.jsx    # Cmd/Ctrl+K keyboard palette
-│   │   ├── ErrorBoundary.jsx     # Top-level render fallback
-│   │   ├── FleetMap.jsx          # Leaflet map, India boundaries, corridors & panning
-│   │   ├── KpiStrip.jsx          # Live fleet KPI summary cards
-│   │   ├── Sidebar.jsx           # Navigation, Freight Corridors & Powertrain Mix
-│   │   ├── ToastStack.jsx        # Dismissible alert/success/info toast notifications
-│   │   ├── TopBar.jsx            # Global filter, Quick Jump, Simulate Fault, Live & Theme
-│   │   ├── VehicleDrawer.jsx     # Slide-over inspector (sparkline, TPMS, DTCs, JSON)
-│   │   └── VehicleList.jsx       # Unified Roster | Live Feed right-hand panel
-│   ├── data/
-│   │   └── fleetSeed.js          # Corridor geometry, vehicle seed & analytics series
+│   │   ├── AiAssistantView.jsx           # Diagnostics chat + Inspect [Plate] actions
+│   │   ├── AlertsView.jsx                # Filterable OBD-II DTC workflow queue
+│   │   ├── AnalyticsView.jsx             # Recharts Area/Bar charts + sortable table
+│   │   ├── BottomNav.jsx                 # Mobile bottom navigation bar
+│   │   ├── CommandPalette.jsx            # Cmd/Ctrl+K command palette
+│   │   ├── ErrorBoundary.jsx             # Top-level error fallback
+│   │   ├── FleetMap.jsx                  # Leaflet map, corridors, panning & markers
+│   │   ├── KpiStrip.jsx                  # Live fleet KPI summary cards
+│   │   ├── Sidebar.jsx                   # Navigation, Freight Corridors & Powertrain Mix
+│   │   ├── ToastStack.jsx                # Toast notifications (alert / success / info)
+│   │   ├── TopBar.jsx                    # Search, Quick Jump, Simulate Fault, Live & Theme
+│   │   ├── VehicleDrawer.jsx             # Slide-over unit inspector & JSON export
+│   │   └── VehicleList.jsx               # Unified Roster | Live Feed right-hand panel
+│   ├── data/fleetSeed.js                 # Corridors, vehicles & historical series
 │   ├── hooks/
-│   │   ├── useFleetTelemetry.js  # Live 2.5s telemetry loop, fault injection & triage state
-│   │   ├── useTheme.js           # Light-first theme persistence & meta theme-color sync
-│   │   └── useToast.js           # Toast notification queue
-│   ├── services/
-│   │   ├── aiAssistant.js        # Local telemetry query engine + optional Gemini API
-│   │   └── csvExport.js          # Fleet CSV & single-unit diagnostic JSON downloads
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── render.yaml
-├── tailwind.config.js
-└── vite.config.js
+│   │   ├── useFleetTelemetry.js          # Telemetry loop, fault injection & triage state
+│   │   ├── useTheme.js                   # Light-first theme persistence
+│   │   └── useToast.js                   # Toast queue hook
+│   └── services/
+│       ├── aiAssistant.js                # Local query engine + optional Gemini API
+│       └── csvExport.js                  # Fleet CSV & unit JSON export utilities
+├── render.yaml                           # Render.com static site blueprint
+└── vite.config.js                        # Manual chunk splitting configuration
 ```
 
 ---
 
-## Local Development
+## Quick Start
 
 ```bash
 git clone https://github.com/26Utkarsh/axlepulse.git
@@ -99,7 +127,7 @@ npm install
 npm run dev
 ```
 
-Build for production:
+Production build:
 
 ```bash
 npm run build
@@ -108,18 +136,13 @@ npm run preview
 
 ---
 
-## Deployment (Render.com)
+## Deployment on Render.com
 
-This repository includes a preconfigured [`render.yaml`](render.yaml) blueprint:
-
+Deployed via [`render.yaml`](render.yaml):
 - **Runtime:** `static`
 - **Build Command:** `npm install && npm run build`
 - **Publish Directory:** `./dist`
 - **SPA Rewrite:** `/* -> /index.html`
 
-### Optional Environment Variables
-
-AxlePulse runs out of the box with **zero API keys**. If you want to enable optional external integrations:
-
-- `VITE_GEMINI_API_KEY` — Enables live Google Gemini responses in Fleet AI Assistant (falls back automatically to the built-in local telemetry engine when unset).
-- `VITE_CARTO_API_KEY` — Enables CartoDB Positron / Dark Matter raster tiles (falls back automatically to keyless India-corrected OpenStreetMap tiles when unset).
+> [!NOTE]
+> **Optional Environment Variables:** AxlePulse works 100% without API keys. You can optionally set `VITE_GEMINI_API_KEY` (for live Google Gemini responses in Fleet AI Assistant) or `VITE_CARTO_API_KEY` (for CartoDB Positron / Dark Matter tiles).

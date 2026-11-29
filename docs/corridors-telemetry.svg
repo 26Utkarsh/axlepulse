@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="AxlePulse Indian Freight Corridors &amp; Telemetry Pipeline">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="nh48" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="nh44" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="nh16" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="220" rx="16" fill="url(#cbg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <text x="36" y="38" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#94A3B8" letter-spacing="1">
+    ACTIVE INDIA FREIGHT CORRIDORS &amp; TELEMETRY COVERAGE
+  </text>
+
+  <!-- NH-48 Card -->
+  <g transform="translate(36, 58)">
+    <rect width="360" height="134" rx="12" fill="#0F172A" stroke="#1E293B" />
+    <rect x="0" y="0" width="360" height="4" rx="2" fill="url(#nh48)" />
+    <text x="20" y="34" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#60A5FA">NH-48 WEST</text>
+    <rect x="260" y="18" width="82" height="22" rx="6" fill="#3B82F6" fill-opacity="0.16" />
+    <text x="275" y="33" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#93C5FD">4 UNITS</text>
+    <text x="20" y="60" font-family="Inter, sans-serif" font-size="13" fill="#CBD5E1">Mumbai — Ahmedabad — Delhi</text>
+    <rect x="20" y="80" width="320" height="7" rx="3.5" fill="#1E293B" />
+    <rect x="20" y="80" width="248" height="7" rx="3.5" fill="url(#nh48)" />
+    <text x="20" y="112" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">Diesel Heavy + EV Van · DPF &amp; Load Telemetry</text>
+  </g>
+
+  <!-- NH-44 Card -->
+  <g transform="translate(420, 58)">
+    <rect width="360" height="134" rx="12" fill="#0F172A" stroke="#1E293B" />
+    <rect x="0" y="0" width="360" height="4" rx="2" fill="url(#nh44)" />
+    <text x="20" y="34" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#34D399">NH-44 SOUTH</text>
+    <rect x="260" y="18" width="82" height="22" rx="6" fill="#10B981" fill-opacity="0.16" />
+    <text x="275" y="33" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#6EE7B7">3 UNITS</text>
+    <text x="20" y="60" font-family="Inter, sans-serif" font-size="13" fill="#CBD5E1">Bengaluru — Hyderabad — Nagpur</text>
+    <rect x="20" y="80" width="320" height="7" rx="3.5" fill="#1E293B" />
+    <rect x="20" y="80" width="272" height="7" rx="3.5" fill="url(#nh44)" />
+    <text x="20" y="112" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">EV Bus &amp; Cargo + LNG · Thermal &amp; BMS SoC</text>
+  </g>
+
+  <!-- NH-16 Card -->
+  <g transform="translate(804, 58)">
+    <rect width="360" height="134" rx="12" fill="#0F172A" stroke="#1E293B" />
+    <rect x="0" y="0" width="360" height="4" rx="2" fill="url(#nh16)" />
+    <text x="20" y="34" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#FBBF24">NH-16 EAST</text>
+    <rect x="260" y="18" width="82" height="22" rx="6" fill="#F59E0B" fill-opacity="0.16" />
+    <text x="275" y="33" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FDE68A">3 UNITS</text>
+    <text x="20" y="60" font-family="Inter, sans-serif" font-size="13" fill="#CBD5E1">Chennai — Visakhapatnam — Kolkata</text>
+    <rect x="20" y="80" width="320" height="7" rx="3.5" fill="#1E293B" />
+    <rect x="20" y="80" width="214" height="7" rx="3.5" fill="url(#nh16)" />
+    <text x="20" y="112" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">Heavy Tippers &amp; Tractors · Gateway U0100</text>
+  </g>
+</svg>
