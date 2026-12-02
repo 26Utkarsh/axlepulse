@@ -265,6 +265,7 @@ export default function App() {
         vehicle={selectedVehicle}
         onClose={() => setSelectedVehicleId(null)}
         allAlerts={allAlerts}
+        isMockMode={isMockMode}
         onUpdateAlertStatus={updateAlertStatus}
         onNotify={addToast}
       />

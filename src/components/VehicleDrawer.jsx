@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BatteryCharging,
@@ -6,13 +6,17 @@ import {
   Download,
   Fuel,
   Gauge,
+  Pause,
+  Play,
   RotateCcw,
   Thermometer,
+  TrendingUp,
   User,
   Wrench,
   X,
 } from 'lucide-react';
 import { Line, LineChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
+import { fleetApi } from '../services/apiClient';
 import { exportVehicleDiagnosticJson } from '../services/csvExport';
 
 const STATUS_STYLE = {
@@ -26,6 +30,7 @@ export default function VehicleDrawer({
   vehicle,
   onClose,
   allAlerts,
+  isMockMode = false,
   onUpdateAlertStatus,
   onNotify,
 }) {
@@ -184,6 +189,9 @@ export default function VehicleDrawer({
             </div>
           </div>
 
+          {/* Trip Replay & Trend-Based Predictive Maintenance */}
+          <TripReplaySection key={vehicle.id} vehicle={vehicle} isMockMode={isMockMode} />
+
           {/* TPMS Axle Tire Pressures */}
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
             <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-3">
@@ -298,6 +306,143 @@ export default function VehicleDrawer({
               </div>
             )}
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TripReplaySection({ vehicle, isMockMode }) {
+  const [apiPoints, setApiPoints] = useState(null);
+  const [apiTrend, setApiTrend] = useState(null);
+  const [replayIdx, setReplayIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (isMockMode) return undefined;
+    let cancelled = false;
+
+    fleetApi
+      .getVehicleHistory(vehicle.id, 40)
+      .then((res) => {
+        if (cancelled) return;
+        if (Array.isArray(res?.points) && res.points.length > 0) {
+          setApiPoints(res.points);
+          setReplayIdx(res.points.length - 1);
+        }
+        if (res?.trendInsight) {
+          setApiTrend(res.trendInsight);
+        }
+      })
+      .catch(() => {
+        // Fallback to inline vehicle.history when offline
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [vehicle.id, isMockMode]);
+
+  const points = useMemo(() => {
+    if (apiPoints && apiPoints.length > 0) return apiPoints;
+    return vehicle.history.map((speed, idx) => ({
+      lat: Number((vehicle.lat - (vehicle.history.length - idx) * 0.002).toFixed(4)),
+      lng: Number((vehicle.lng - (vehicle.history.length - idx) * 0.002).toFixed(4)),
+      speed,
+      fuelLevel: vehicle.fuelLevel,
+      engineTemp: vehicle.engineTemp,
+      recordedAt: `T-${(vehicle.history.length - idx) * 3}s`,
+    }));
+  }, [apiPoints, vehicle]);
+
+  useEffect(() => {
+    if (!playing || points.length <= 1) return undefined;
+    const timer = setInterval(() => {
+      setReplayIdx((prev) => (prev + 1) % points.length);
+    }, 600);
+    return () => clearInterval(timer);
+  }, [playing, points.length]);
+
+  const safeIdx = Math.min(replayIdx, Math.max(0, points.length - 1));
+  const currentPoint = points[safeIdx];
+
+  const trend = useMemo(() => {
+    if (apiTrend) return apiTrend;
+    if (vehicle.engineTemp >= 98) {
+      return {
+        label: 'Trend Estimate',
+        severity: 'warning',
+        message: `Thermal load elevated (${vehicle.engineTemp}°C) — inspect cooling loop at next depot.`,
+      };
+    }
+    if (vehicle.fuelLevel <= 20) {
+      return {
+        label: 'Trend Estimate',
+        severity: 'warning',
+        message: `Energy reserve low (${Math.round(vehicle.fuelLevel)}%) — schedule refuel/charge stop.`,
+      };
+    }
+    return {
+      label: 'Trend Estimate',
+      severity: 'nominal',
+      message: `Thermal & speed profile nominal across ${points.length} history samples.`,
+    };
+  }, [apiTrend, vehicle.engineTemp, vehicle.fuelLevel, points.length]);
+
+  return (
+    <div className="space-y-3">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Trip Replay ({points.length} stored points)
+          </span>
+          <button
+            onClick={() => setPlaying((p) => !p)}
+            className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+            {playing ? 'Pause' : 'Replay'}
+          </button>
+        </div>
+
+        <input
+          type="range"
+          min={0}
+          max={Math.max(0, points.length - 1)}
+          value={safeIdx}
+          onChange={(e) => {
+            setPlaying(false);
+            setReplayIdx(Number(e.target.value));
+          }}
+          aria-label="Trip history replay scrubber"
+          className="w-full accent-blue-600 cursor-pointer"
+        />
+
+        {currentPoint && (
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+            <span>
+              {currentPoint.lat}, {currentPoint.lng}
+            </span>
+            <span>
+              {currentPoint.speed} km/h · {currentPoint.engineTemp}°C
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div
+        className={`flex items-start gap-2.5 rounded-xl border p-3 text-xs ${
+          trend.severity === 'warning'
+            ? 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+            : 'border-slate-200 dark:border-slate-800 bg-elevated-light/60 dark:bg-elevated-dark/60 text-slate-600 dark:text-slate-300'
+        }`}
+      >
+        <TrendingUp className="h-4 w-4 shrink-0 mt-0.5" />
+        <div>
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wide mr-1.5">
+            [{trend.label}]
+          </span>
+          <span>{trend.message}</span>
         </div>
       </div>
     </div>
