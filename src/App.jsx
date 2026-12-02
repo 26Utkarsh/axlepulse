@@ -3,6 +3,7 @@ import { useTheme } from './hooks/useTheme';
 import { useFleetTelemetry } from './hooks/useFleetTelemetry';
 import { useToast } from './hooks/useToast';
 import { exportFleetCsv } from './services/csvExport';
+import { getApiUrl } from './services/apiClient';
 import Sidebar from './components/Sidebar';
 import BottomNav from './components/BottomNav';
 import TopBar from './components/TopBar';
@@ -27,8 +28,14 @@ export default function App() {
     isStreaming,
     setIsStreaming,
     lastUpdated,
+    connectionState,
+    loading,
+    error,
+    isMockMode,
     updateAlertStatus,
     simulateFault,
+    enableMockFallback,
+    retryConnection,
   } = useFleetTelemetry();
 
   const [activeTab, setActiveTab] = useState('operations');
@@ -82,6 +89,16 @@ export default function App() {
   );
 
   const handleExportCsv = () => {
+    if (!isMockMode) {
+      const link = document.createElement('a');
+      link.href = getApiUrl('/api/export/fleet.csv');
+      link.setAttribute('download', `axlepulse-fleet-report-${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      addToast('Downloaded fleet telemetry CSV from API', 'success');
+      return;
+    }
     exportFleetCsv(vehicles);
     addToast('Downloaded live fleet telemetry CSV report', 'success');
   };
@@ -94,8 +111,8 @@ export default function App() {
     });
   };
 
-  const handleSimulateFault = () => {
-    const result = simulateFault();
+  const handleSimulateFault = async () => {
+    const result = await simulateFault();
     if (!result) {
       addToast('No active units available for fault injection', 'info');
       return;
@@ -132,7 +149,44 @@ export default function App() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenCommandPalette={() => setCommandOpen(true)}
           onSimulateFault={handleSimulateFault}
+          connectionState={connectionState}
+          isMockMode={isMockMode}
         />
+
+        {(loading || error || connectionState === 'reconnecting') && (
+          <div
+            role="status"
+            className={`border-b px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 ${
+              error
+                ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
+                : 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+            }`}
+          >
+            <span className="font-mono">
+              {loading
+                ? 'Connecting to AxlePulse backend telemetry stream...'
+                : error
+                  ? `Backend error: ${error}`
+                  : 'WebSocket connection lost — reconnecting with exponential backoff...'}
+            </span>
+            {error && (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={retryConnection}
+                  className="rounded border border-current px-2 py-0.5 font-medium hover:opacity-80"
+                >
+                  Retry API
+                </button>
+                <button
+                  onClick={enableMockFallback}
+                  className="rounded bg-slate-900 dark:bg-blue-600 px-2.5 py-0.5 font-medium text-white hover:opacity-90"
+                >
+                  Use Offline Demo
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Extra bottom padding on < lg screens to clear fixed BottomNav */}
         <main className="flex-1 p-3.5 sm:p-4 lg:p-5 pb-20 lg:pb-5 max-w-[1600px] w-full mx-auto">
