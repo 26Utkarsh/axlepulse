@@ -13,8 +13,12 @@ import {
   X,
 } from 'lucide-react';
 
-export default function CommandPalette({
-  open,
+export default function CommandPalette(props) {
+  if (!props.open) return null;
+  return <CommandPaletteDialog {...props} />;
+}
+
+function CommandPaletteDialog({
   onClose,
   vehicles,
   onSelectVehicle,
@@ -29,12 +33,9 @@ export default function CommandPalette({
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (open) {
-      setQuery('');
-      setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
-    }
-  }, [open]);
+    const id = setTimeout(() => inputRef.current?.focus(), 20);
+    return () => clearTimeout(id);
+  }, []);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -85,12 +86,6 @@ export default function CommandPalette({
     return { matchedVehicles, actions, flatItems };
   }, [query, vehicles, theme, onSelectTab, onToggleTheme, onExportCsv, onSimulateFault, onSelectVehicle]);
 
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
-
-  if (!open) return null;
-
   const handleInputKeyDown = (e) => {
     const total = results.flatItems.length;
     if (total === 0) return;
@@ -125,7 +120,10 @@ export default function CommandPalette({
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
             onKeyDown={handleInputKeyDown}
             placeholder="Jump to vehicle plate, driver, corridor, or action..."
             className="flex-1 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"

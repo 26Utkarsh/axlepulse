@@ -54,9 +54,12 @@ export default function FleetMap({
   const markersRef = useRef(new Map());
   const polylinesRef = useRef(new Map());
   const vehiclesRef = useRef(vehicles);
-  vehiclesRef.current = vehicles;
   const didCorridorMountRef = useRef(false);
   const [activeCorridor, setActiveCorridor] = useState(corridorFilter);
+
+  useEffect(() => {
+    vehiclesRef.current = vehicles;
+  }, [vehicles]);
 
   // Initialize Leaflet map once + ResizeObserver + smooth mouse/touchpad panning
   useEffect(() => {
@@ -104,14 +107,17 @@ export default function FleetMap({
     });
     resizeObserver.observe(el);
 
+    const markersMap = markersRef.current;
+    const polylinesMap = polylinesRef.current;
+
     return () => {
       el.removeEventListener('wheel', handleWheel);
       resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
       tileLayerRef.current = null;
-      markersRef.current.clear();
-      polylinesRef.current.clear();
+      markersMap.clear();
+      polylinesMap.clear();
     };
   }, []);
 
