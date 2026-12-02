@@ -1,21 +1,21 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { useTheme } from './hooks/useTheme';
-import { useFleetTelemetry } from './hooks/useFleetTelemetry';
-import { useToast } from './hooks/useToast';
-import { exportFleetCsv } from './services/csvExport';
-import { getApiUrl } from './services/apiClient';
-import Sidebar from './components/Sidebar';
-import BottomNav from './components/BottomNav';
-import TopBar from './components/TopBar';
-import KpiStrip from './components/KpiStrip';
-import FleetMap from './components/FleetMap';
-import VehicleList from './components/VehicleList';
-import VehicleDrawer from './components/VehicleDrawer';
-import AnalyticsView from './components/AnalyticsView';
-import AlertsView from './components/AlertsView';
+import { useEffect, useMemo, useState } from 'react';
 import AiAssistantView from './components/AiAssistantView';
+import AlertsView from './components/AlertsView';
+import AnalyticsView from './components/AnalyticsView';
+import BottomNav from './components/BottomNav';
 import CommandPalette from './components/CommandPalette';
+import FleetMap from './components/FleetMap';
+import KpiStrip from './components/KpiStrip';
+import Sidebar from './components/Sidebar';
 import ToastStack from './components/ToastStack';
+import TopBar from './components/TopBar';
+import VehicleDrawer from './components/VehicleDrawer';
+import VehicleList from './components/VehicleList';
+import { useFleetTelemetry } from './hooks/useFleetTelemetry';
+import { useTheme } from './hooks/useTheme';
+import { useToast } from './hooks/useToast';
+import { getApiUrl } from './services/apiClient';
+import { exportFleetCsv } from './services/csvExport';
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -156,11 +156,10 @@ export default function App() {
         {(loading || error || connectionState === 'reconnecting') && (
           <div
             role="status"
-            className={`border-b px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 ${
-              error
-                ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
-                : 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300'
-            }`}
+            className={`border-b px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 ${error
+              ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
+              : 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+              }`}
           >
             <span className="font-mono">
               {loading

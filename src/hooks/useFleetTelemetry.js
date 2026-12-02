@@ -12,7 +12,17 @@ import {
 
 const ALERT_STATE_KEY = 'axlepulse-alert-actions';
 
-export function useFleetTelemetry({ useMock = import.meta.env.VITE_USE_MOCK === 'true' } = {}) {
+function shouldDefaultToMock() {
+  if (import.meta.env.VITE_USE_MOCK === 'true') return true;
+  if (import.meta.env.VITE_API_URL) return false;
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+  // On static deployments (e.g. Render Static Site without VITE_API_URL), avoid hitting SPA HTML rewrites
+  return !isLocal;
+}
+
+export function useFleetTelemetry({ useMock = shouldDefaultToMock() } = {}) {
   const [isMockMode, setIsMockMode] = useState(Boolean(useMock));
   const [vehicles, setVehicles] = useState(() => (useMock ? INITIAL_VEHICLES : []));
   const [apiAlerts, setApiAlerts] = useState([]);

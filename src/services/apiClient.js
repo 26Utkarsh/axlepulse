@@ -40,6 +40,11 @@ async function requestJson(path, options = {}) {
     throw err;
   }
 
+  const contentType = res.headers?.get?.('content-type') || '';
+  if (contentType && !contentType.includes('application/json')) {
+    throw new Error('Backend API unavailable (received non-JSON response)');
+  }
+
   return res.json();
 }
 

@@ -210,13 +210,16 @@ export async function queryFleetAssistant(
       });
 
       if (res.ok) {
-        const data = await res.json();
-        return {
-          text: data.text,
-          mode: data.mode || 'server-assistant',
-          toolsUsed: data.toolsUsed || [],
-          matchedPlates: data.matchedPlates || [],
-        };
+        const contentType = res.headers?.get?.('content-type') || '';
+        if (!contentType || contentType.includes('application/json')) {
+          const data = await res.json();
+          return {
+            text: data.text,
+            mode: data.mode || 'server-assistant',
+            toolsUsed: data.toolsUsed || [],
+            matchedPlates: data.matchedPlates || [],
+          };
+        }
       }
 
       if (res.status === 400 || res.status === 429) {
