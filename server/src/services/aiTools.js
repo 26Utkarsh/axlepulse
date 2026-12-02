@@ -74,6 +74,7 @@ export function createAiTools(store) {
         id: v.id,
         plate: v.plate,
         model: v.model,
+        category: v.category,
         fuelType: v.fuelType,
         corridor: v.corridor,
         route: v.route,

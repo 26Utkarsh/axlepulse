@@ -20,7 +20,10 @@ function createMarkerIcon(vehicle, isSelected) {
     : vehicle.status === 'alert'
     ? 'box-shadow: 0 0 0 3px rgba(239,68,68,0.28), 0 2px 6px rgba(0,0,0,0.3);'
     : 'box-shadow: 0 2px 6px rgba(0,0,0,0.28);';
-  const shortPlate = `${vehicle.plate.slice(0, 5)}·${vehicle.plate.slice(-4)}`;
+  const shortPlate =
+    vehicle.plate.length > 10
+      ? `${vehicle.plate.slice(0, 5)}·${vehicle.plate.slice(-4)}`
+      : vehicle.plate;
   const badgeBorder = isSelected
     ? 'border:1px solid rgba(59,130,246,0.9);'
     : 'border:1px solid rgba(148,163,184,0.3);';

@@ -75,9 +75,15 @@ const EVAL_CASES = [
     expectedTool: 'get_vehicle',
     expectedPlates: [],
   },
+  {
+    name: '13. Idle and offline units query',
+    prompt: 'Which vehicles are idle or offline in the yard?',
+    expectedTool: 'list_vehicles',
+    expectedPlates: ['MH-04-DK-6180', 'AP-39-TR-7045'],
+  },
 ];
 
-describe('Fleet AI Assistant tool-calling evals (12 cases)', () => {
+describe('Fleet AI Assistant tool-calling evals (13 cases)', () => {
   it.each(EVAL_CASES)('$name', async ({ prompt, expectedTool, expectedPlates }) => {
     const store = createMemoryStore();
     const res = await runAssistantQuery({ prompt, store, apiKey: '' });

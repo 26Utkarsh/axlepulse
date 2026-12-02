@@ -32,6 +32,7 @@ export default function AiAssistantView({ vehicles, alerts, isMockMode = false, 
       {
         role: 'assistant',
         text: response.text,
+        mode: response.mode,
         toolsUsed: response.toolsUsed || [],
         matchedPlates: response.matchedPlates || [],
       },
@@ -59,7 +60,7 @@ export default function AiAssistantView({ vehicles, alerts, isMockMode = false, 
         <div className="flex items-center gap-2 shrink-0">
           <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
             <Sparkles className="h-3 w-3" />
-            Live Telemetry Bound
+            {isMockMode ? 'Local Telemetry Engine' : 'Server Tool-Calling'}
           </span>
           {messages.length > 1 && (
             <button
@@ -90,16 +91,22 @@ export default function AiAssistantView({ vehicles, alerts, isMockMode = false, 
             >
               {msg.text}
 
-              {msg.toolsUsed && msg.toolsUsed.length > 0 && (
+              {((msg.toolsUsed && msg.toolsUsed.length > 0) || msg.mode) && (
                 <div className="mt-2 flex flex-wrap gap-1">
-                  {Array.from(new Set(msg.toolsUsed)).map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded bg-surface-light/80 dark:bg-surface-dark/80 border border-slate-200/80 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400"
-                    >
-                      tool:{tool}
+                  {msg.mode && (
+                    <span className="rounded bg-surface-light/80 dark:bg-surface-dark/80 border border-slate-200/80 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {msg.mode}
                     </span>
-                  ))}
+                  )}
+                  {msg.toolsUsed &&
+                    Array.from(new Set(msg.toolsUsed)).map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded bg-surface-light/80 dark:bg-surface-dark/80 border border-slate-200/80 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400"
+                      >
+                        tool:{tool}
+                      </span>
+                    ))}
                 </div>
               )}
 
@@ -153,10 +160,16 @@ export default function AiAssistantView({ vehicles, alerts, isMockMode = false, 
           <input
             type="text"
             value={input}
+            maxLength={500}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about faults, fuel, EV costs, or corridors..."
             className="flex-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-elevated-light dark:bg-elevated-dark px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
+          {input.length >= 400 && (
+            <span className="hidden sm:inline font-mono text-[11px] text-slate-400 tabular-nums shrink-0">
+              {input.length}/500
+            </span>
+          )}
           <button
             type="submit"
             disabled={loading || !input.trim()}

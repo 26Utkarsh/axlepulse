@@ -62,11 +62,11 @@ export default function TopBar({
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         {/* Command Palette Trigger */}
         <button
           onClick={onOpenCommandPalette}
-          className="inline-flex h-10 sm:h-9 items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-elevated-light dark:bg-elevated-dark px-2.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
+          className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-elevated-light dark:bg-elevated-dark px-2.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
           title="Quick Command Palette"
           aria-label="Open Command Palette"
         >
@@ -81,7 +81,7 @@ export default function TopBar({
         {/* Simulate OBD-II Fault Demo Trigger */}
         <button
           onClick={onSimulateFault}
-          className="inline-flex h-10 w-10 sm:h-9 sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-elevated-light dark:bg-elevated-dark sm:px-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+          className="inline-flex h-9 w-9 sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-elevated-light dark:bg-elevated-dark sm:px-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-amber-500/50 hover:bg-amber-500/5 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
           title="Inject a simulated critical OBD-II fault on an active truck"
           aria-label="Simulate Fault"
         >
@@ -91,7 +91,7 @@ export default function TopBar({
 
         {/* Explicit Simulated Telemetry Disclosure Badge */}
         <span
-          className={`inline-flex h-7 items-center rounded-md border px-2 font-mono text-[10px] font-semibold uppercase tracking-wide ${
+          className={`inline-flex h-9 items-center rounded-lg border px-2 font-mono text-[10px] font-semibold uppercase tracking-wide ${
             connectionState === 'error'
               ? 'border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-400'
               : 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400'
@@ -119,7 +119,7 @@ export default function TopBar({
         {/* Live Telemetry Toggle */}
         <button
           onClick={onToggleStreaming}
-          className={`inline-flex h-10 sm:h-9 items-center gap-2 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+          className={`inline-flex h-9 items-center gap-2 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
             isStreaming
               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
               : 'border-slate-200 dark:border-slate-700 bg-elevated-light dark:bg-elevated-dark text-slate-600 dark:text-slate-300'
@@ -148,7 +148,7 @@ export default function TopBar({
         {/* Theme Switcher */}
         <button
           onClick={onToggleTheme}
-          className="flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-elevated-light dark:bg-elevated-dark text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-elevated-light dark:bg-elevated-dark text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
           aria-label="Toggle light or dark theme"
           title="Switch Light / Dark theme"
         >

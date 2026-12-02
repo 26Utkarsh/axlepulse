@@ -241,7 +241,7 @@ export default function VehicleDrawer({
                     key={alert.key}
                     className="rounded-xl border border-slate-200 dark:border-slate-800 bg-elevated-light/70 dark:bg-elevated-dark p-3.5"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-red-600 dark:text-red-400">
                         <AlertTriangle className="h-3.5 w-3.5" />
                         {alert.code} · {alert.system}
@@ -421,7 +421,7 @@ function TripReplaySection({ vehicle, isMockMode }) {
         {currentPoint && (
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             <span>
-              {currentPoint.lat}, {currentPoint.lng}
+              {formatReplayTime(currentPoint.recordedAt)} · {currentPoint.lat}, {currentPoint.lng}
             </span>
             <span>
               {currentPoint.speed} km/h · {currentPoint.engineTemp}°C
@@ -447,6 +447,19 @@ function TripReplaySection({ vehicle, isMockMode }) {
       </div>
     </div>
   );
+}
+
+function formatReplayTime(raw) {
+  if (!raw) return '—';
+  if (String(raw).startsWith('T-')) return raw;
+  const dt = new Date(raw);
+  if (Number.isNaN(dt.getTime())) return String(raw);
+  return dt.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
 }
 
 function MetricBox({ icon: Icon, label, value, sub, warn }) {

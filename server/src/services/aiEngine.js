@@ -94,7 +94,9 @@ async function runLocalToolFallback(prompt, tools) {
   if (q.includes('tire') || q.includes('tyre') || q.includes('tpms') || q.includes('psi')) {
     const res = await tools.list_vehicles();
     const lowTpms = res.vehicles.filter(
-      (v) => v.tirePressurePsi.some((psi) => psi < 98) && !v.fuelType.includes('EV') && !v.model.includes('Van')
+      (v) =>
+        (v.category === 'Heavy Truck' || v.category === 'Tipper') &&
+        v.tirePressurePsi.some((psi) => psi < 98)
     );
     if (lowTpms.length === 0) {
       return {
@@ -111,6 +113,30 @@ async function runLocalToolFallback(prompt, tools) {
       mode: 'local-tools-fallback',
       toolsUsed: ['list_vehicles'],
       matchedPlates: lowTpms.map((v) => v.plate),
+    };
+  }
+
+  if (q.includes('idle') || q.includes('offline') || q.includes('yard')) {
+    const [idleRes, offlineRes] = await Promise.all([
+      tools.list_vehicles({ status: 'idle' }),
+      tools.list_vehicles({ status: 'offline' }),
+    ]);
+    const parked = [...idleRes.vehicles, ...offlineRes.vehicles];
+    if (parked.length === 0) {
+      return {
+        text: 'All fleet vehicles are currently active or in transit with live cellular telemetry.',
+        mode: 'local-tools-fallback',
+        toolsUsed: ['list_vehicles'],
+        matchedPlates: [],
+      };
+    }
+    return {
+      text: `${parked.length} non-moving unit(s) detected:\n\n${parked
+        .map((v) => `• ${v.plate} (${v.status.toUpperCase()}) — ${v.route}`)
+        .join('\n')}`,
+      mode: 'local-tools-fallback',
+      toolsUsed: ['list_vehicles'],
+      matchedPlates: parked.map((v) => v.plate),
     };
   }
 

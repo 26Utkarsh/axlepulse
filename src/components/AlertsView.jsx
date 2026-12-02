@@ -77,7 +77,9 @@ export default function AlertsView({
       <div className="space-y-3">
         {visible.length === 0 ? (
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark p-10 text-center text-sm text-slate-500">
-            No alerts in this queue.
+            {searchQuery.trim()
+              ? `No alerts match "${searchQuery.trim()}".`
+              : 'No alerts in this queue.'}
           </div>
         ) : (
           visible.map((alert) => (

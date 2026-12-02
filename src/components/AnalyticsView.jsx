@@ -293,10 +293,12 @@ export default function AnalyticsView({
                   <tr
                     key={v.id}
                     onClick={() => onInspectVehicle?.(v.id)}
-                    className="hover:bg-slate-50 dark:hover:bg-slate-800/30 cursor-pointer transition-colors"
+                    title={`Click to inspect ${v.plate}`}
+                    className="group hover:bg-slate-50 dark:hover:bg-slate-800/30 cursor-pointer transition-colors"
                   >
                     <td className="px-4 py-3 font-semibold text-blue-600 dark:text-blue-400">
-                      {v.plate}
+                      <span>{v.plate}</span>
+                      <span className="ml-1.5 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
                     </td>
                   <td className="px-4 py-3 font-sans text-slate-600 dark:text-slate-300">
                     {v.model}
