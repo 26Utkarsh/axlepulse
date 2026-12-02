@@ -24,7 +24,7 @@
 
 ## Overview
 
-**AxlePulse** is a production-grade connected-vehicle operations dashboard built for mixed **Diesel** and **Commercial EV** fleets operating across India's primary freight corridors (**NH-48**, **NH-44**, and **NH-16**). Designed with a crisp industrial Light/Dark interface (`Inter` + `JetBrains Mono` `tabular-nums`), it pairs live telemetry streaming with diagnostic triage, unit-economics analytics, and an interactive Fleet AI Assistant.
+**AxlePulse** is an interactive connected-vehicle operations dashboard prototype built for mixed **Diesel** and **Commercial EV** fleets operating across India's primary freight corridors (**NH-48**, **NH-44**, and **NH-16**). Currently running on a **simulated client-side telemetry stream** with a crisp industrial Light/Dark interface (`Inter` + `JetBrains Mono` `tabular-nums`), it showcases live GPS tracking, simulated CAN-bus diagnostic triage, unit-economics analytics, and an interactive Fleet AI Assistant.
 
 ![India Freight Corridors & Telemetry Coverage](docs/corridors-telemetry.png)
 
