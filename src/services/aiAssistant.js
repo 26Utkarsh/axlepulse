@@ -1,3 +1,5 @@
+import { getApiUrl } from './apiClient';
+
 export const SUGGESTED_PROMPTS = [
   'Which vehicles have critical faults or high engine temp?',
   'Show low fuel or low battery vehicles',
@@ -6,62 +8,22 @@ export const SUGGESTED_PROMPTS = [
   'Who are the top-performing drivers today?',
 ];
 
-export async function queryFleetAssistant(prompt, vehicles, alerts) {
+export function queryLocalKeywordAssistant(prompt, vehicles, alerts) {
   const q = prompt.trim().toLowerCase();
 
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-  if (apiKey) {
-    try {
-      const compactContext = vehicles.map((v) => ({
-        plate: v.plate,
-        model: v.model,
-        fuelType: v.fuelType,
-        corridor: v.corridor,
-        status: v.status,
-        speed: v.speed,
-        fuelLevel: v.fuelLevel,
-        engineTemp: v.engineTemp,
-        costPerKm: v.costPerKm,
-        driver: v.driver,
-        driverScore: v.driverScore,
-        dtcs: v.dtcs.map((d) => `${d.code}: ${d.summary}`),
-      }));
-
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text: `You are AxlePulse Fleet AI, a concise commercial fleet operations analyst. Answer strictly from this live telemetry snapshot:\n${JSON.stringify(compactContext)}\n\nQuestion: ${prompt}`,
-                  },
-                ],
-              },
-            ],
-          }),
-        }
-      );
-
-      if (res.ok) {
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) return { text, mode: 'gemini-live', matchedPlates: [] };
-      }
-    } catch {
-      // Fall back gracefully to local telemetry engine
-    }
-  }
-
-  if (q.includes('fault') || q.includes('dtc') || q.includes('critical') || q.includes('temp') || q.includes('maintenance')) {
+  if (
+    q.includes('fault') ||
+    q.includes('dtc') ||
+    q.includes('critical') ||
+    q.includes('temp') ||
+    q.includes('maintenance')
+  ) {
     const flagged = vehicles.filter((v) => v.dtcs.length > 0 || v.engineTemp >= 98);
     if (flagged.length === 0) {
       return {
         text: 'All connected vehicles are currently operating within nominal thermal and CAN-bus thresholds with zero active fault codes.',
         mode: 'local-engine',
+        toolsUsed: [],
         matchedPlates: [],
       };
     }
@@ -72,21 +34,26 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
     return {
       text: `${flagged.length} vehicle(s) require diagnostic attention right now:\n\n${lines.join('\n')}`,
       mode: 'local-engine',
+      toolsUsed: [],
       matchedPlates: flagged.map((v) => v.plate),
     };
   }
 
   if (q.includes('fuel') || q.includes('battery') || q.includes('charge') || q.includes('low')) {
-    const lowUnits = vehicles.filter((v) => v.fuelLevel <= 25).sort((a, b) => a.fuelLevel - b.fuelLevel);
+    const lowUnits = vehicles
+      .filter((v) => v.fuelLevel <= 25)
+      .sort((a, b) => a.fuelLevel - b.fuelLevel);
     if (lowUnits.length === 0) {
       return {
         text: 'No vehicles are below the 25% fuel or EV state-of-charge threshold right now.',
         mode: 'local-engine',
+        toolsUsed: [],
         matchedPlates: [],
       };
     }
     const lines = lowUnits.map(
-      (v) => `• ${v.plate} (${v.fuelType}) — ${Math.round(v.fuelLevel)}% remaining on ${v.route} (${v.corridor}).`
+      (v) =>
+        `• ${v.plate} (${v.fuelType}) — ${Math.round(v.fuelLevel)}% remaining on ${v.route} (${v.corridor}).`
     );
     const lowEv = lowUnits.find((v) => v.fuelType === 'EV');
     const lowDiesel = lowUnits.find((v) => v.fuelType === 'Diesel');
@@ -96,6 +63,7 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
     return {
       text: `${lowUnits.length} vehicle(s) are running low on fuel/charge (<=25%):\n\n${lines.join('\n')}\n\nRecommendation: Prioritize ${recParts.join(' and ') || 'nearest depot refuel'}.`,
       mode: 'local-engine',
+      toolsUsed: [],
       matchedPlates: lowUnits.map((v) => v.plate),
     };
   }
@@ -108,6 +76,7 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
       return {
         text: 'All heavy trucks are maintaining nominal TPMS tire pressures (>= 98 PSI across all 4 axle positions).',
         mode: 'local-engine',
+        toolsUsed: [],
         matchedPlates: [],
       };
     }
@@ -117,6 +86,7 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
     return {
       text: `${lowTpms.length} heavy truck(s) show under-inflated TPMS readings (<98 PSI):\n\n${lines.join('\n')}`,
       mode: 'local-engine',
+      toolsUsed: [],
       matchedPlates: lowTpms.map((v) => v.plate),
     };
   }
@@ -127,15 +97,18 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
       return {
         text: 'All fleet vehicles are currently active or in transit with live cellular telemetry.',
         mode: 'local-engine',
+        toolsUsed: [],
         matchedPlates: [],
       };
     }
     const lines = parked.map(
-      (v) => `• ${v.plate} (${v.status.toUpperCase()}) — ${v.route} | Last ping ${v.lastPingSec}s ago`
+      (v) =>
+        `• ${v.plate} (${v.status.toUpperCase()}) — ${v.route} | Last ping ${v.lastPingSec}s ago`
     );
     return {
       text: `${parked.length} non-moving unit(s) detected:\n\n${lines.join('\n')}`,
       mode: 'local-engine',
+      toolsUsed: [],
       matchedPlates: parked.map((v) => v.plate),
     };
   }
@@ -143,19 +116,35 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
   if (q.includes('cost') || q.includes('diesel') || q.includes('ev') || q.includes('compare')) {
     const diesel = vehicles.filter((v) => v.fuelType === 'Diesel');
     const ev = vehicles.filter((v) => v.fuelType === 'EV');
-    const dAvg = (diesel.reduce((s, v) => s + v.costPerKm, 0) / diesel.length).toFixed(2);
-    const eAvg = (ev.reduce((s, v) => s + v.costPerKm, 0) / ev.length).toFixed(2);
-    const pctSaved = Math.round(((dAvg - eAvg) / dAvg) * 100);
+    const dAvg = diesel.length
+      ? (diesel.reduce((s, v) => s + v.costPerKm, 0) / diesel.length).toFixed(2)
+      : '0.00';
+    const eAvg = ev.length
+      ? (ev.reduce((s, v) => s + v.costPerKm, 0) / ev.length).toFixed(2)
+      : '0.00';
+    const pctSaved = Number(dAvg) > 0 ? Math.round(((dAvg - eAvg) / dAvg) * 100) : 0;
     const highestDiesel = [...diesel].sort((a, b) => b.costPerKm - a.costPerKm)[0];
     return {
-      text: `Live Fleet Operating Cost Breakdown:\n\n• Diesel Fleet (${diesel.length} units): ₹${dAvg}/km average\n• Electric Fleet (${ev.length} units): ₹${eAvg}/km average\n• Net EV Advantage: ${pctSaved}% lower per-kilometer energy cost.\n\nHighest-cost diesel unit is ${highestDiesel.plate} (₹${highestDiesel.costPerKm.toFixed(1)}/km).`,
+      text: `Live Fleet Operating Cost Breakdown:\n\n• Diesel Fleet (${diesel.length} units): ₹${dAvg}/km average\n• Electric Fleet (${ev.length} units): ₹${eAvg}/km average\n• Net EV Advantage: ${pctSaved}% lower per-kilometer energy cost.${highestDiesel ? `\n\nHighest-cost diesel unit is ${highestDiesel.plate} (₹${highestDiesel.costPerKm.toFixed(1)}/km).` : ''}`,
       mode: 'local-engine',
-      matchedPlates: [highestDiesel.plate],
+      toolsUsed: [],
+      matchedPlates: highestDiesel ? [highestDiesel.plate] : [],
     };
   }
 
-  if (q.includes('nh-48') || q.includes('nh-44') || q.includes('nh-16') || q.includes('corridor')) {
-    const target = q.includes('nh-48') ? 'NH-48' : q.includes('nh-44') ? 'NH-44' : q.includes('nh-16') ? 'NH-16' : null;
+  if (
+    q.includes('nh-48') ||
+    q.includes('nh-44') ||
+    q.includes('nh-16') ||
+    q.includes('corridor')
+  ) {
+    const target = q.includes('nh-48')
+      ? 'NH-48'
+      : q.includes('nh-44')
+        ? 'NH-44'
+        : q.includes('nh-16')
+          ? 'NH-16'
+          : null;
     if (!target) {
       const summary = ['NH-48', 'NH-44', 'NH-16'].map((cor) => {
         const units = vehicles.filter((v) => v.corridor === cor);
@@ -165,16 +154,19 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
       return {
         text: `All Freight Corridors Overview:\n\n${summary.join('\n')}\n\nAsk about NH-48, NH-44, or NH-16 specifically for unit-level breakdowns.`,
         mode: 'local-engine',
+        toolsUsed: [],
         matchedPlates: [],
       };
     }
     const units = vehicles.filter((v) => v.corridor === target);
     const lines = units.map(
-      (v) => `• ${v.plate} — ${v.status.toUpperCase()} | ${v.speed} km/h | Fuel/SoC ${Math.round(v.fuelLevel)}% | ${v.route}`
+      (v) =>
+        `• ${v.plate} — ${v.status.toUpperCase()} | ${v.speed} km/h | Fuel/SoC ${Math.round(v.fuelLevel)}% | ${v.route}`
     );
     return {
       text: `${target} Corridor Snapshot (${units.length} vehicles assigned):\n\n${lines.join('\n')}`,
       mode: 'local-engine',
+      toolsUsed: [],
       matchedPlates: units.map((v) => v.plate),
     };
   }
@@ -186,8 +178,9 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
     return {
       text: `Top Fleet Drivers by Safety & Eco-Driving Score:\n\n${top
         .map((v, i) => `${i + 1}. ${v.driver} (${v.plate}) — ${v.driverScore}/100`)
-        .join('\n')}\n\nCoaching Focus: ${bottom.driver} (${bottom.plate}) currently at ${bottom.driverScore}/100.`,
+        .join('\n')}${bottom ? `\n\nCoaching Focus: ${bottom.driver} (${bottom.plate}) currently at ${bottom.driverScore}/100.` : ''}`,
       mode: 'local-engine',
+      toolsUsed: [],
       matchedPlates: top.map((v) => v.plate),
     };
   }
@@ -197,6 +190,48 @@ export async function queryFleetAssistant(prompt, vehicles, alerts) {
   return {
     text: `Fleet Overview: ${activeCount}/${vehicles.length} vehicles are actively moving across NH-48, NH-44, and NH-16, with ${openAlerts} unresolved diagnostic alert(s).\n\nTry asking about critical faults, low fuel/EV battery units, Diesel vs EV cost per km, corridor status (NH-48 / NH-44 / NH-16), or driver safety rankings.`,
     mode: 'local-engine',
+    toolsUsed: [],
     matchedPlates: [],
   };
+}
+
+export async function queryFleetAssistant(
+  prompt,
+  vehicles,
+  alerts,
+  { useMock = import.meta.env.VITE_USE_MOCK === 'true' } = {}
+) {
+  if (!useMock) {
+    try {
+      const res = await fetch(getApiUrl('/api/assistant'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        return {
+          text: data.text,
+          mode: data.mode || 'server-assistant',
+          toolsUsed: data.toolsUsed || [],
+          matchedPlates: data.matchedPlates || [],
+        };
+      }
+
+      if (res.status === 400 || res.status === 429) {
+        const errBody = await res.json().catch(() => ({}));
+        return {
+          text: errBody.error || `Assistant request rejected (${res.status}).`,
+          mode: 'server-error',
+          toolsUsed: [],
+          matchedPlates: [],
+        };
+      }
+    } catch {
+      // Fall back gracefully to local keyword engine when offline
+    }
+  }
+
+  return queryLocalKeywordAssistant(prompt, vehicles, alerts);
 }

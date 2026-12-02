@@ -5,6 +5,7 @@ import websocket from '@fastify/websocket';
 import { createMemoryStore } from './store/memoryStore.js';
 import { createWsGateway } from './ws/gateway.js';
 import { registerFleetRoutes } from './routes/fleet.js';
+import { registerAssistantRoutes } from './routes/assistant.js';
 import { createTelemetrySimulator } from './services/simulator.js';
 
 export async function buildApp({
@@ -30,6 +31,7 @@ export async function buildApp({
   const { broadcast } = createWsGateway(app, { store });
 
   registerFleetRoutes(app, { store, broadcast });
+  registerAssistantRoutes(app, { store });
 
   const simulator = createTelemetrySimulator({
     store,

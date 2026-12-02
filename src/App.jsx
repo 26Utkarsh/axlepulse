@@ -248,6 +248,7 @@ export default function App() {
             <AiAssistantView
               vehicles={vehicles}
               alerts={allAlerts}
+              isMockMode={isMockMode}
               onInspectVehicle={setSelectedVehicleId}
             />
           )}

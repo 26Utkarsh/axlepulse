@@ -8,7 +8,7 @@ const INITIAL_MESSAGE = {
   matchedPlates: [],
 };
 
-export default function AiAssistantView({ vehicles, alerts, onInspectVehicle }) {
+export default function AiAssistantView({ vehicles, alerts, isMockMode = false, onInspectVehicle }) {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
@@ -26,12 +26,13 @@ export default function AiAssistantView({ vehicles, alerts, onInspectVehicle }) 
     setMessages((prev) => [...prev, { role: 'user', text }]);
     setLoading(true);
 
-    const response = await queryFleetAssistant(text, vehicles, alerts);
+    const response = await queryFleetAssistant(text, vehicles, alerts, { useMock: isMockMode });
     setMessages((prev) => [
       ...prev,
       {
         role: 'assistant',
         text: response.text,
+        toolsUsed: response.toolsUsed || [],
         matchedPlates: response.matchedPlates || [],
       },
     ]);
@@ -88,6 +89,19 @@ export default function AiAssistantView({ vehicles, alerts, onInspectVehicle }) 
               }`}
             >
               {msg.text}
+
+              {msg.toolsUsed && msg.toolsUsed.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {Array.from(new Set(msg.toolsUsed)).map((tool) => (
+                    <span
+                      key={tool}
+                      className="rounded bg-surface-light/80 dark:bg-surface-dark/80 border border-slate-200/80 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400"
+                    >
+                      tool:{tool}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {msg.matchedPlates && msg.matchedPlates.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-700/70">
